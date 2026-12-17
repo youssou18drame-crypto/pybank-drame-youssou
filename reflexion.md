@@ -108,3 +108,94 @@ montant <= 0 or montant > 500
 
 Cela signifie que le montant est invalide s'il est
 inférieur ou égal à zéro ou supérieur à 500 euros.
+
+
+
+
+
+## Étape 3 : Code PIN et menu bancaire
+
+### Partie A : Le code PIN
+
+### Question 1 : Le compteur et le drapeau
+
+La variable essais permet de compter les tentatives incorrectes.
+Elle est initialisée à 0.
+
+La variable code_ok permet de savoir si le code PIN est correct.
+C'est un booléen initialisé à False.
+
+### Question 2 : Les conditions d'arrêt de la boucle
+
+La boucle s'arrête lorsque le client saisit le bon code PIN
+ou lorsqu'il atteint trois tentatives incorrectes.
+
+La condition est :
+
+while essais < 3 and not code_ok:
+
+### Question 3 : Trace d'exécution
+
+Au départ, essais vaut 0 et code_ok vaut False.
+
+Première tentative :
+Le client saisit 1111.
+Le code est incorrect.
+essais vaut 1 et code_ok reste False.
+
+Deuxième tentative :
+Le client saisit 2222.
+Le code est incorrect.
+essais vaut 2 et code_ok reste False.
+
+Troisième tentative :
+Le client saisit 1234.
+Le code est correct.
+essais reste à 2 et code_ok devient True.
+
+La boucle s'arrête et le menu bancaire s'affiche.
+
+### Question 4 : Condition du while ou break
+
+La condition du while est plus simple à comprendre
+car elle permet de voir directement les conditions d'arrêt.
+
+Break permet aussi de sortir d'une boucle,
+mais je trouve la condition du while plus claire ici.
+
+### Partie B : Le menu bancaire
+
+### Question 5 : Quelle boucle utiliser ?
+
+On utilise la boucle while car on ne connaît pas
+à l'avance le nombre de fois que le client va utiliser le menu.
+
+La boucle continue tant que le client ne choisit pas 0.
+
+### Question 6 : Comment éviter une erreur de saisie ?
+
+On utilise isdigit() pour vérifier que la saisie
+contient uniquement des chiffres.
+
+Pseudo-code :
+
+Demander le montant.
+
+TANT QUE la saisie ne contient pas uniquement des chiffres
+    Afficher un message d'erreur.
+    Redemander le montant.
+FIN TANT QUE
+
+Convertir la saisie en entier.
+
+Cela évite que le programme plante lorsque
+le client saisit des lettres comme abc.
+
+### Question 7 : Où placer la vérification du code PIN ?
+
+La vérification du code PIN doit être placée avant le menu.
+
+Le menu doit être placé dans la condition if code_ok.
+
+Si le code est correct, le menu s'affiche.
+Si la carte est bloquée, le menu ne s'affiche pas.

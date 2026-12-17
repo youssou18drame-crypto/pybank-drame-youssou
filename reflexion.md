@@ -199,3 +199,133 @@ Le menu doit être placé dans la condition if code_ok.
 
 Si le code est correct, le menu s'affiche.
 Si la carte est bloquée, le menu ne s'affiche pas.
+
+
+
+
+
+
+## Étape 4 : Rendu des billets
+
+### Partie A : Algorithme glouton
+
+### Question 1 : Comment distribuer 180 euros ?
+
+Je commence par les billets de 50 euros.
+
+Je prends 3 billets de 50 euros, soit 150 euros.
+Il reste 30 euros.
+
+Je prends 1 billet de 20 euros.
+Il reste 10 euros.
+
+Je prends 1 billet de 10 euros.
+Il reste 0 euro.
+
+Le distributeur donne donc 5 billets au total.
+
+### Question 2 : Division entière et modulo
+
+180 // 50 = 3
+
+La division entière permet de calculer le nombre
+de billets de 50 euros nécessaires.
+
+180 % 50 = 30
+
+Le modulo permet de calculer le montant restant
+après avoir distribué les billets de 50 euros.
+
+### Question 3 : Pourquoi commencer par les gros billets ?
+
+On commence par les billets les plus grands
+pour essayer de distribuer le moins de billets possible.
+
+Si on commence par les billets de 10 euros,
+on risque de distribuer beaucoup plus de billets.
+
+Par exemple, pour 180 euros, on utiliserait
+18 billets de 10 euros au lieu de 5 billets.
+
+### Question 4 : Pseudo-code et trace pour 270 euros
+
+Demander le montant.
+Initialiser le reste avec le montant.
+
+POUR chaque coupure
+    Calculer le nombre de billets avec la division entière.
+    Calculer le reste avec le modulo.
+    Afficher le nombre de billets si celui-ci est positif.
+FIN POUR
+
+Vérifier que le montant distribué correspond au montant demandé.
+
+Trace pour 270 euros :
+
+Billets de 50 euros :
+Nombre = 5
+Reste = 20 euros
+
+Billets de 20 euros :
+Nombre = 1
+Reste = 0 euro
+
+Billets de 10 euros :
+Nombre = 0
+Reste = 0 euro
+
+Le distributeur donne 6 billets au total.
+
+### Question 5 : Limites de l'algorithme glouton
+
+Avec des billets de 50, 30 et 20 euros,
+pour un retrait de 60 euros, l'algorithme
+commence par prendre un billet de 50 euros.
+
+Il reste 10 euros, mais aucun billet de 10 euros
+n'est disponible.
+
+Pourtant, il existe une solution :
+2 billets de 30 euros.
+
+Cela montre que l'algorithme glouton ne trouve
+pas toujours la meilleure solution.
+
+### Partie B : Gestion du stock
+
+### Question 6 : Comment relier les coupures au stock ?
+
+On utilise deux listes :
+
+coupures = [50, 20, 10]
+stock = [2, 5, 20]
+
+Chaque coupure correspond au stock du même indice.
+
+On utilise for i in range(len(coupures))
+pour accéder aux deux listes avec le même indice.
+
+### Question 7 : Que faire si le stock est insuffisant ?
+
+Si le nombre de billets demandé dépasse
+le nombre disponible, on utilise uniquement
+les billets disponibles.
+
+if nombre > stock[i]:
+    nombre = stock[i]
+
+Cela permet de respecter le stock sans utiliser min().
+
+### Question 8 : Comment savoir si le retrait est impossible ?
+
+À la fin de l'algorithme, on vérifie la variable reste.
+
+Si reste est égal à 0, le retrait est possible.
+
+Sinon, le retrait est impossible.
+
+Il ne faut pas modifier le stock lorsque
+le retrait est impossible.
+
+On modifie le stock uniquement lorsque
+la totalité du montant peut être distribuée.

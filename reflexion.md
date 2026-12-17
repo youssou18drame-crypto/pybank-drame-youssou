@@ -329,3 +329,91 @@ le retrait est impossible.
 
 On modifie le stock uniquement lorsque
 la totalité du montant peut être distribuée.
+
+
+
+
+## Étape 5 : Historique et statistiques
+
+### Question 1 : Pourquoi stocker les retraits en négatif ?
+
+Les dépôts sont enregistrés avec des nombres positifs
+et les retraits avec des nombres négatifs.
+
+Cela permet de calculer facilement la variation
+du solde en additionnant toutes les opérations.
+
+### Question 2 : Comment calculer la somme sans sum() ?
+
+On utilise une variable appelée accumulateur.
+
+On initialise total à 0.
+
+Ensuite, on parcourt la liste avec une boucle for
+et on ajoute chaque opération au total.
+
+total = 0
+
+for operation in historique:
+    total = total + operation
+
+### Question 3 : Comment trouver le maximum sans max() ?
+
+Pour trouver le maximum d'une liste non vide,
+on initialise le maximum avec le premier élément.
+
+Ensuite, on compare chaque élément avec le maximum.
+
+Si un élément est plus grand, on remplace le maximum.
+
+Initialiser le maximum à 0 est une erreur
+si tous les nombres de la liste sont négatifs.
+
+Par exemple, dans la liste [-10, -40],
+le maximum est -10 et non 0.
+
+Dans notre programme, les montants des dépôts
+et les valeurs absolues des retraits sont positifs.
+On peut donc utiliser 0 pour indiquer
+qu'aucune opération de ce type n'a été trouvée.
+
+### Question 4 : Comment compter les retraits et calculer la moyenne ?
+
+On utilise une condition pour vérifier
+si une opération est négative.
+
+Si elle est négative, on augmente le compteur
+de retraits et on ajoute son montant positif
+au total des retraits.
+
+Pour calculer la moyenne, on divise le total
+des retraits par le nombre de retraits.
+
+Il faut vérifier que le nombre de retraits
+est supérieur à 0 avant de faire la division.
+
+### Question 5 : Que faire si l'historique est vide ?
+
+On vérifie si la longueur de la liste est égale à 0.
+
+Si la liste est vide, on affiche "Aucune opération".
+
+Il ne faut pas accéder à historique[0]
+car aucun élément n'existe dans la liste.
+
+Cela provoquerait une erreur IndexError.
+
+### Question 6 : Comment afficher les trois dernières opérations ?
+
+On utilise historique[-3:].
+
+Cette instruction permet de récupérer
+les trois derniers éléments de la liste.
+
+On utilise ensuite une boucle for pour les afficher.
+
+for operation in historique[-3:]:
+    print(operation)
+
+Si la liste contient moins de trois opérations,
+Python affiche uniquement les opérations disponibles.

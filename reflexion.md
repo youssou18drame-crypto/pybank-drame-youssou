@@ -38,3 +38,73 @@ L'expression "100" + 50 provoque une erreur TypeError, car Python ne peut pas ad
 L'expression "100" * 3 donne "100100100", car Python répète la chaîne de caractères trois fois.
 
 Pour effectuer un calcul numérique, il faut convertir la saisie avec int() ou float().
+  
+
+
+
+
+## Étape 2 : Dépôt et retrait
+
+### Question 1 : Algorithme du retrait
+
+SI le montant est inférieur ou égal à 0
+    ALORS afficher "Montant invalide"
+SINON SI le montant n'est pas un multiple de 10
+    ALORS afficher "Pas un multiple de 10"
+SINON SI le montant dépasse 500 euros
+    ALORS afficher "Plafond de retrait dépassé"
+SINON SI le montant dépasse le solde
+    ALORS afficher "Solde insuffisant"
+SINON
+    Soustraire le montant du solde
+    Afficher "Retrait réussi"
+FIN SI
+
+Il existe quatre cas d'erreur.
+
+L'ordre des conditions est important car le programme
+affiche la première erreur rencontrée.
+
+Par exemple, si le client possède 350 euros et veut
+retirer 600 euros, le programme affiche que le plafond
+est dépassé. Si on vérifie le solde en premier,
+il affiche que le solde est insuffisant.
+
+### Question 2 : Comment vérifier un multiple de 10 ?
+
+On utilise l'opérateur modulo (%).
+
+Si montant % 10 == 0, le montant est un multiple de 10.
+
+Par exemple :
+100 % 10 = 0
+105 % 10 = 5
+
+### Question 3 : Différence entre =, ==, and et or
+
+Le symbole = permet de donner une valeur à une variable.
+
+Le symbole == permet de comparer deux valeurs.
+
+L'opérateur and signifie ET. Toutes les conditions
+doivent être vraies.
+
+L'opérateur or signifie OU. Au moins une condition
+doit être vraie.
+
+Condition d'un retrait valide :
+
+montant > 0 and montant % 10 == 0 and montant <= 500 and montant <= solde
+
+### Question 4 : Réécrire la condition sans not
+
+Condition de départ :
+
+not (montant > 0 and montant <= 500)
+
+Condition équivalente :
+
+montant <= 0 or montant > 500
+
+Cela signifie que le montant est invalide s'il est
+inférieur ou égal à zéro ou supérieur à 500 euros.

@@ -417,3 +417,98 @@ for operation in historique[-3:]:
 
 Si la liste contient moins de trois opérations,
 Python affiche uniquement les opérations disponibles.
+
+
+
+
+
+
+## Étape 6 : Découpage en fonctions
+
+### Question 1 : Découpage du programme en fonctions
+
+On découpe le programme en plusieurs fonctions
+pour rendre le code plus clair et éviter les répétitions.
+
+verifier_pin(code_attendu) :
+Vérifie le code PIN et renvoie True ou False.
+
+saisir_montant() :
+Demande un montant valide et renvoie un entier.
+
+deposer(solde, montant) :
+Ajoute le montant au solde et renvoie le nouveau solde.
+
+retirer(solde, montant) :
+Vérifie les conditions du retrait et renvoie le solde.
+
+rendre_billets(montant, coupures, stock) :
+Calcule les billets à distribuer et renvoie une liste.
+Si le retrait est impossible, elle renvoie une liste vide.
+
+somme(liste) :
+Calcule et renvoie la somme des éléments.
+
+maximum(liste) :
+Renvoie la plus grande valeur.
+
+minimum(liste) :
+Renvoie la plus petite valeur.
+
+afficher_menu() :
+Affiche les différentes options du menu.
+Elle ne renvoie aucune valeur utile.
+
+main() :
+Contient le programme principal et appelle les fonctions.
+
+### Question 2 : Différence entre print et return
+
+Print permet d'afficher un résultat dans le terminal.
+
+Return permet de renvoyer un résultat pour pouvoir
+le réutiliser dans le programme.
+
+Par exemple, si la fonction somme affiche seulement
+le total avec print, je ne peux pas récupérer
+directement ce résultat pour calculer une moyenne.
+
+Il est donc préférable d'utiliser return
+dans une fonction de calcul.
+
+### Question 3 : La portée des variables
+
+Une variable créée dans une fonction est généralement
+une variable locale.
+
+Par exemple :
+
+def exemple():
+    nombre = 10
+
+exemple()
+print(nombre)
+
+Ce programme provoque une erreur NameError
+car la variable nombre existe uniquement
+dans la fonction exemple.
+
+C'est ce qu'on appelle la portée d'une variable.
+
+### Question 4 : Pourquoi renvoyer le nouveau solde ?
+
+La fonction retirer doit renvoyer le nouveau solde
+pour que le programme principal puisse le récupérer.
+
+Par exemple :
+
+solde = retirer(solde, 50)
+
+Cela permet de modifier le solde uniquement
+avec le résultat renvoyé par la fonction.
+
+Si le retrait est refusé, la fonction renvoie
+le solde initial.
+
+Cette méthode permet d'éviter les variables globales
+et rend les fonctions plus faciles à tester.

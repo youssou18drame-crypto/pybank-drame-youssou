@@ -1,3 +1,4 @@
+
 def verifier_pin(code_attendu):
     essais = 0
 
@@ -187,6 +188,50 @@ def effectuer_retrait(solde, historique, coupures, stock):
     return nouveau_solde
 
 
+def rechercher(liste, montant):
+    positions = []
+
+    for i in range(len(liste)):
+        if liste[i] == montant:
+            positions.append(i + 1)
+
+    return positions
+
+
+def tri_bulles(liste):
+    tab = liste.copy()
+
+    for i in range(len(tab) - 1):
+        for j in range(len(tab) - 1 - i):
+            if tab[j] > tab[j + 1]:
+                temp = tab[j]
+                tab[j] = tab[j + 1]
+                tab[j + 1] = temp
+
+    return tab
+
+
+def afficher_recherche(historique):
+    try:
+        montant = int(input("Montant à rechercher : "))
+        positions = rechercher(historique, montant)
+
+        if len(positions) == 0:
+            print("Opération introuvable")
+        else:
+            print("Positions :", positions)
+
+    except ValueError:
+        print("Montant invalide")
+
+
+def afficher_tri(historique):
+    if len(historique) == 0:
+        print("Aucune opération")
+    else:
+        print("Historique trié :", tri_bulles(historique))
+
+
 def afficher_menu():
     print("\n===== PYBANK =====")
     print("1. Consulter le solde")
@@ -194,6 +239,8 @@ def afficher_menu():
     print("3. Effectuer un retrait")
     print("4. Historique")
     print("5. Statistiques")
+    print("6. Rechercher")
+    print("7. Historique trié")
     print("0. Quitter")
 
 
@@ -202,16 +249,12 @@ def main():
     historique = []
     coupures = [50, 20, 10]
     stock = [2, 5, 20]
-
     if not verifier_pin("1234"):
         return
-
     choix = ""
-
     while choix != "0":
         afficher_menu()
         choix = input("Votre choix : ")
-
         if choix == "1":
             print(f"Solde : {solde:.2f} €")
         elif choix == "2":
@@ -222,6 +265,10 @@ def main():
             afficher_historique(historique)
         elif choix == "5":
             afficher_statistiques(historique)
+        elif choix == "6":
+            afficher_recherche(historique)
+        elif choix == "7":
+            afficher_tri(historique)
         elif choix == "0":
             print("Au revoir !")
         else:

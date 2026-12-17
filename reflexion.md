@@ -512,3 +512,79 @@ le solde initial.
 
 Cette méthode permet d'éviter les variables globales
 et rend les fonctions plus faciles à tester.
+
+
+
+
+
+## Étape 7 : Recherche et tri
+
+### Question 1
+
+Au mieux, une seule comparaison suffit.
+Au pire, il faut n comparaisons.
+
+### Question 2
+
+Break permet d'arrêter la boucle.
+Un drapeau permet de contrôler son arrêt avec while.
+
+### Question 3
+
+On parcourt toute la liste et on ajoute les positions
+trouvées avec append().
+
+### Question 4
+
+Liste de départ : [5, 1, 4, 2]
+
+Premier passage :
+[1, 5, 4, 2]
+[1, 4, 5, 2]
+[1, 4, 2, 5]
+
+Deuxième passage :
+[1, 2, 4, 5]
+
+Troisième passage :
+Aucun échange.
+
+### Question 5
+
+On peut échanger deux variables comme ceci :
+
+a, b = b, a
+
+### Question 6
+
+Le plus grand élément se retrouve à la fin.
+Il faut au maximum n - 1 passages.
+
+### Question 7
+
+On réduit les comparaisons car les derniers
+éléments sont déjà triés.
+
+### Question 8
+
+On utilise copy() pour trier la liste
+sans modifier l'historique original.
+
+
+## Réflexion sur Git
+
+### Question 1
+
+Un commit par étape permet de suivre
+la progression et de conserver les anciennes versions.
+
+### Question 2
+
+Un bon message de commit doit être clair
+et expliquer les modifications effectuées.
+
+### Question 3
+
+Le dossier __pycache__ contient des fichiers
+générés automatiquement par Python.
+Il est inutile de les envoyer sur GitHub.
